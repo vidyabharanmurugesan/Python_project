@@ -1,0 +1,67 @@
+body {
+	font-family: Arial, sans-serif;
+	padding: 40px 20px;
+	max-width: 620px;
+	margin: 40px auto;
+	color: #1a202c;
+	min-height: 100vh;
+	background: linear-gradient(120deg,#f6d365 0%,#fda085 50%,#fbc2eb 100%);
+	background-size: 200% 200%;
+	animation: gradientShift 10s ease infinite;
+}
+
+h1 {
+	font-size: 1.6rem;
+	margin-bottom: 16px;
+	color: #0b2545;
+	transform: translateY(-6px);
+	opacity: 0;
+	animation: fadeInDown 600ms ease forwards;
+}
+
+.form {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	margin-bottom: 12px;
+	background: rgba(255,255,255,0.6);
+	padding: 10px;
+	border-radius: 10px;
+	box-shadow: 0 6px 18px rgba(11,37,69,0.12);
+	backdrop-filter: blur(4px);
+	transform: translateY(6px);
+	opacity: 0;
+	animation: fadeInUp 700ms 150ms ease forwards;
+}
+
+#dob { flex:1; padding:8px; border-radius:6px; border:1px solid rgba(11,37,69,0.08); }
+button { padding:8px 12px; border-radius:6px; border:none; background:#2b6cb0; color:#fff; cursor:pointer; transition: transform 160ms ease, box-shadow 160ms ease; }
+button:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(43,108,176,0.18); }
+
+.result {
+	margin-top: 14px;
+	font-weight: 700;
+	font-size: 1.1rem;
+	opacity: 0;
+	transform: translateY(8px);
+	transition: all 280ms ease;
+}
+
+.manual-inputs { display:flex; gap:8px; align-items:center; width:100%; }
+.manual-inputs input { padding:8px 10px; border-radius:6px; border:1px solid rgba(11,37,69,0.08); background: rgba(255,255,255,0.9); }
+.manual-inputs input[placeholder="DD"], .manual-inputs input[placeholder="MM"] { width:56px; text-align:center; }
+.manual-inputs input[placeholder="YYYY"] { width:100px; text-align:center; }
+.manual-inputs input[placeholder^="HH"] { width:110px; }
+.manual-inputs button { margin-left:4px; }
+.result.show { opacity: 1; transform: none; }
+.num { display:inline-block; min-width:36px; text-align:right; font-variant-numeric: tabular-nums; color:#0b2545; }
+
+@keyframes gradientShift {
+	0% { background-position: 0% 50%; }
+	50% { background-position: 100% 50%; }
+	100% { background-position: 0% 50%; }
+}
+
+@keyframes fadeInDown { from { opacity:0; transform: translateY(-8px);} to { opacity:1; transform:none; } }
+@keyframes fadeInUp { from { opacity:0; transform: translateY(8px);} to { opacity:1; transform:none; } }
+

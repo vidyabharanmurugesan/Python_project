@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Age Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <h1>Age Calculator</h1>
+  <div class="form">
+    <label for="dob_day">Date of birth</label>
+    <div class="manual-inputs">
+      <input id="dob_day" type="text" inputmode="numeric" maxlength="2" placeholder="DD">
+      <input id="dob_month" type="text" inputmode="numeric" maxlength="2" placeholder="MM">
+      <input id="dob_year" type="text" inputmode="numeric" maxlength="4" placeholder="YYYY">
+      <input id="dob_time" type="text" placeholder="HH:MM (optional)">
+      <button id="calc">Calculate</button>
+    </div>
+  </div>
+  <div id="result" class="result"></div>
+
+  <script src="/eel.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
